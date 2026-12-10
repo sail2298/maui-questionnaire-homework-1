@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="QuestionnaireApp.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Анкета участника"
+    BackgroundColor="#F4F7FB">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="18">
+
+            <Border
+                Padding="20"
+                BackgroundColor="#173B67"
+                StrokeShape="RoundRectangle 20">
+                <Grid
+                    RowDefinitions="Auto,Auto,Auto"
+                    ColumnDefinitions="*,Auto"
+                    ColumnSpacing="16"
+                    RowSpacing="8">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Text="Анкета участника IT-мероприятия"
+                        TextColor="White"
+                        FontSize="28"
+                        FontAttributes="Bold" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Text="Расскажите о себе и выберите интересующие направления"
+                        TextColor="#D9E8FA"
+                        FontSize="15"
+                        FontAttributes="None" />
+                    <Label
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Text="Рассомахин Никита Андреевич, РИ-430912"
+                        TextColor="#AFC9E8"
+                        FontSize="13"
+                        FontAttributes="Italic" />
+                    <Image
+                        Grid.Row="0"
+                        Grid.RowSpan="3"
+                        Grid.Column="1"
+                        Source="dotnet_bot.png"
+                        Aspect="AspectFit"
+                        HeightRequest="96"
+                        Margin="8,0,0,0" />
+                </Grid>
+            </Border>
+
+            <Border
+                Padding="20"
+                BackgroundColor="White"
+                Stroke="#DCE5F0"
+                StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="16">
+                    <Label
+                        Text="Контактные данные"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#173B67" />
+
+                    <Grid
+                        RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                        ColumnDefinitions="140,*"
+                        ColumnSpacing="14"
+                        RowSpacing="10">
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Text="Фамилия и имя *"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+                        <Entry
+                            x:Name="NameEntry"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Placeholder="Например, Никита Рассомахин"
+                            Keyboard="Text"
+                            MaxLength="80"
+                            TextChanged="OnRequiredFieldChanged" />
+
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Text="Электронная почта *"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+                        <Entry
+                            x:Name="EmailEntry"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Placeholder="name@example.ru"
+                            Keyboard="Email"
+                            MaxLength="120"
+                            TextChanged="OnRequiredFieldChanged" />
+
+                        <Label
+                            Grid.Row="2"
+                            Grid.Column="0"
+                            Text="Направление"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+                        <Picker
+                            x:Name="TrackPicker"
+                            Grid.Row="2"
+                            Grid.Column="1"
+                            Title="Выберите направление"
+                            SelectedIndex="0">
+                            <Picker.Items>
+                                <x:String>Мобильная разработка</x:String>
+                                <x:String>Веб-разработка</x:String>
+                                <x:String>Анализ данных</x:String>
+                                <x:String>Информационная безопасность</x:String>
+                            </Picker.Items>
+                        </Picker>
+
+                        <Label
+                            Grid.Row="3"
+                            Grid.Column="0"
+                            Text="Дата участия"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+                        <DatePicker
+                            x:Name="EventDatePicker"
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Format="dd.MM.yyyy"
+                            Date="2026-12-15"
+                            MinimumDate="2026-01-01"
+                            MaximumDate="2027-12-31" />
+
+                        <Label
+                            Grid.Row="4"
+                            Grid.Column="0"
+                            Text="Ожидания"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            VerticalOptions="Start"
+                            Margin="0,8,0,0" />
+                        <Editor
+                            x:Name="ExpectationsEditor"
+                            Grid.Row="4"
+                            Grid.Column="1"
+                            Placeholder="Кратко опишите, что хотите узнать"
+                            AutoSize="TextChanges"
+                            MaxLength="300"
+                            HeightRequest="100" />
+
+                        <Label
+                            x:Name="ValidationMessageLabel"
+                            Grid.Row="5"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Text="Заполните фамилию, имя и электронную почту."
+                            FontSize="13"
+                            FontAttributes="Italic"
+                            TextColor="#B42318"
+                            IsVisible="False"
+                            Margin="0,4,0,0" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border
+                Padding="20"
+                BackgroundColor="White"
+                Stroke="#DCE5F0"
+                StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout Spacing="14">
+                    <Label
+                        Text="Предпочтения"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#173B67" />
+
+                    <Label
+                        Text="Формат участия"
+                        FontSize="14"
+                        FontAttributes="Bold" />
+                    <HorizontalStackLayout Spacing="18">
+                        <RadioButton
+                            x:Name="OfflineRadioButton"
+                            Content="Очно"
+                            GroupName="ParticipationFormat"
+                            Value="Очно"
+                            IsChecked="True" />
+                        <RadioButton
+                            x:Name="OnlineRadioButton"
+                            Content="Онлайн"
+                            GroupName="ParticipationFormat"
+                            Value="Онлайн" />
+                        <RadioButton
+                            x:Name="HybridRadioButton"
+                            Content="Гибридно"
+                            GroupName="ParticipationFormat"
+                            Value="Гибридно" />
+                    </HorizontalStackLayout>
+
+                    <Label
+                        Text="Интересующие темы"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        Margin="0,4,0,0" />
+                    <HorizontalStackLayout Spacing="24">
+                        <HorizontalStackLayout Spacing="6">
+                            <CheckBox
+                                x:Name="ArchitectureCheckBox"
+                                IsChecked="False"
+                                Color="#2F6FB3" />
+                            <Label
+                                Text="Архитектура"
+                                FontSize="14"
+                                FontAttributes="None"
+                                VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <HorizontalStackLayout Spacing="6">
+                            <CheckBox
+                                x:Name="CareerCheckBox"
+                                IsChecked="False"
+                                Color="#2F6FB3" />
+                            <Label
+                                Text="Карьера"
+                                FontSize="14"
+                                FontAttributes="None"
+                                VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <Grid
+                        RowDefinitions="Auto,Auto"
+                        ColumnDefinitions="*,Auto"
+                        RowSpacing="12"
+                        ColumnSpacing="12"
+                        Margin="0,4,0,0">
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Text="Получать новости о следующих мероприятиях"
+                            FontSize="14"
+                            FontAttributes="None"
+                            VerticalOptions="Center" />
+                        <Switch
+                            x:Name="NewsSwitch"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            IsToggled="True"
+                            OnColor="#2F6FB3" />
+
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Text="Уровень опыта"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center" />
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Text="{Binding Source={x:Reference ExperienceSlider}, Path=Value, Mode=OneWay, StringFormat='{}{0:F0} из 10'}"
+                            FontSize="14"
+                            FontAttributes="Bold"
+                            TextColor="#2F6FB3"
+                            VerticalOptions="Center" />
+                    </Grid>
+                    <Slider
+                        x:Name="ExperienceSlider"
+                        Minimum="0"
+                        Maximum="10"
+                        Value="5"
+                        MinimumTrackColor="#2F6FB3"
+                        MaximumTrackColor="#DCE5F0"
+                        ThumbColor="#173B67" />
+                </VerticalStackLayout>
+            </Border>
+
+            <HorizontalStackLayout
+                Spacing="12"
+                HorizontalOptions="Center"
+                Margin="0,4,0,0">
+                <Button
+                    x:Name="ShowResultButton"
+                    Text="Показать результат"
+                    Clicked="OnShowResultClicked"
+                    IsEnabled="False"
+                    BackgroundColor="#2F6FB3"
+                    TextColor="White"
+                    Padding="20,12" />
+                <Button
+                    Text="Очистить"
+                    Clicked="OnClearClicked"
+                    BackgroundColor="#E4EBF3"
+                    TextColor="#173B67"
+                    Padding="20,12" />
+            </HorizontalStackLayout>
+
+            <Border
+                x:Name="ResultBorder"
+                Padding="20"
+                BackgroundColor="#EAF3FF"
+                Stroke="#8CB8E8"
+                StrokeShape="RoundRectangle 16"
+                IsVisible="False"
+                Margin="0,0,0,24">
+                <VerticalStackLayout Spacing="10">
+                    <Label
+                        Text="Результат анкеты"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#173B67" />
+                    <Label
+                        x:Name="ResultLabel"
+                        Text=""
+                        FontSize="15"
+                        FontAttributes="None"
+                        TextColor="#24364B"
+                        LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
